@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EN E-SPORTS</title>
+<style>
+  body, html {
+    margin:0; padding:0; font-family:'Arial', sans-serif; height:100%; overflow:hidden; background:#0a1f44; color:#fff;
+  }
+  #container {display:flex; height:100vh;}
+
+  /* Left Vertical Menu */
+  #menu {
+    width:220px; background:#0a1f44; display:flex; flex-direction:column; padding-top:30px; border-right:2px solid #08203a;
+  }
+  #menu button {
+    background:none; border:none; color:#fff; padding:15px 20px; text-align:left; font-size:1.1rem;
+    cursor:pointer; transition:0.3s; border-left:4px solid transparent;
+  }
+  #menu button:hover {border-left:4px solid #d4af37; color:#d4af37;}
+  #menu button.active {border-left:4px solid #d4af37; color:#d4af37;}
+
+  /* Right Content */
+  #content {
+    flex:1; padding:30px; background:url('https://via.placeholder.com/1920x1080/0a1f44/ffffff?text=Free+Fire+Banner') no-repeat center center/cover;
+    position:relative; overflow-y:auto;
+  }
+  #content::before {
+    content:"EN E-SPORTS"; position:absolute; top:10px; left:50%; transform:translateX(-50%); font-size:3rem; font-weight:bold;
+    color:rgba(212,175,55,0.2); z-index:0;
+  }
+
+  section {background:rgba(10,31,68,0.85); padding:25px; border-radius:15px; margin-bottom:20px; position:relative; z-index:1;}
+  h2 {text-align:center; font-size:2rem; color:#d4af37; margin-bottom:20px; text-shadow:0 0 5px #08203a;}
+  p, li {font-size:1.1rem; line-height:1.6;}
+
+  /* Team Members Grid */
+  .team-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px;}
+  .member-card {background:rgba(0,31,64,0.9); padding:15px; border-radius:10px; text-align:center; box-shadow:0 0 10px #08203a;}
+  .member-card h3 {color:#3db5ff;}
+  .role-badge {display:inline-block; background:#d4af37; color:#0a1f44; padding:5px 10px; border-radius:5px; margin-top:5px;}
+
+  .editable {background:rgba(212,175,55,0.15); padding:3px 5px; border-radius:5px; cursor:text;}
+
+  /* Floating Button */
+  #floatBtn {
+    position:fixed; bottom:20px; right:20px; background:#d4af37; color:#0a1f44;
+    width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.5rem; cursor:pointer; box-shadow:0 0 15px #d4af37;
+  }
+
+  /* Responsive */
+  @media(max-width:768px){
+    #container {flex-direction:column;}
+    #menu {width:100%; flex-direction:row; overflow-x:auto; border-right:none; border-bottom:2px solid #08203a;}
+    #menu button {flex:1; text-align:center; border-left:none; border-bottom:4px solid transparent;}
+    #menu button:hover {border-bottom:4px solid #d4af37;}
+  }
+</style>
+</head>
+<body>
+
+<div id="container">
+  <!-- Menu -->
+  <div id="menu">
+    <button class="active" onclick="showSection('teaminfo', this)">Team Information</button>
+    <button onclick="showSection('members', this)">Team Members</button>
+    <button onclick="showSection('support', this)">Support</button>
+    <button onclick="showSection('liveupdate', this)">Live Update</button>
+    <button onclick="showSection('tournament', this)">Upcoming Tournament</button>
+    <button onclick="changeBackground()">Change Background</button>
+  </div>
+
+  <!-- Content -->
+  <div id="content">
+    <section id="teaminfo">
+      <h2>Team Information</h2>
+      <p><strong>Team Name:</strong> <span class="editable" contenteditable="true">EN E-SPORTS TEAM</span></p>
+      <p><strong>Create Time:</strong> <span class="editable" contenteditable="true">10 November 2023</span></p>
+      <p><strong>Team Owner:</strong> <span class="editable" contenteditable="true">Mohammed</span></p>
+      <p><strong>Team Achievement:</strong> <span class="editable" contenteditable="true">Ramadan Cup, Infinity Organisations Winner - 23 March 2025</span></p>
+      <p><strong>Region:</strong> <span class="editable" contenteditable="true">Bangladesh</span></p>
+    </section>
+
+    <section id="members" style="display:none;">
+      <h2>Team Members</h2>
+      <div class="team-grid">
+        <div class="member-card"><h3>EN ORIN</h3><span class="role-badge">RUSHER</span></div>
+        <div class="member-card"><h3>EN SIAM</h3><span class="role-badge">Supporter + IGL</span></div>
+        <div class="member-card"><h3>EN FARIN</h3><span class="role-badge">RUSHER</span></div>
+        <div class="member-card"><h3>EN RAFIM</h3><span class="role-badge">NEDAR</span></div>
+        <div class="member-card"><h3>EN WARIORS</h3><span class="role-badge">Sniper</span></div>
+        <div class="member-card"><h3>EN TUFAN</h3><span class="role-badge">RUSHER</span></div>
+        <div class="member-card"><h3>EN ABIR</h3><span class="role-badge">RUSHER</span></div>
+      </div>
+    </section>
+
+    <section id="support" style="display:none;">
+      <h2>Support</h2>
+      <p class="editable" contenteditable="true">Email: support@ene-sports.com | Discord: ENESupport#1234</p>
+    </section>
+
+    <section id="liveupdate" style="display:none;">
+      <h2>Live Update</h2>
+      <p class="editable" contenteditable="true">EN E-SPORTS wins match 2 in Ramadan Cup!</p>
+    </section>
+
+    <section id="tournament" style="display:none;">
+      <h2>Upcoming Tournament</h2>
+      <p class="editable" contenteditable="true">Next: Global Esports Championship, 15 Dec 2026</p>
+    </section>
+  </div>
+</div>
+
+<div id="floatBtn" onclick="alert('Contact via WhatsApp/Discord')">💬</div>
+
+<script>
+function showSection(id, btn){
+  document.querySelectorAll('#content section').forEach(s => s.style.display='none');
+  document.getElementById(id).style.display='block';
+  document.querySelectorAll('#menu button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function changeBackground(){
+  let url = prompt("Enter Background Image URL:");
+  if(url) document.getElementById('content').style.background = `url('${url}') no-repeat center center/cover`;
+}
+</script>
+
+</body>
+</html>
